@@ -1,6 +1,6 @@
 'use client';
 
-import type { PricingTier } from '@/components/sections/PricingSection';
+import type { PricingTier } from '@/components/sections/Pricingsection';
 
 type PricingCardProps = {
   tier: PricingTier;
@@ -10,13 +10,14 @@ type PricingCardProps = {
 const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export default function PricingCard({ tier, billing }: PricingCardProps) {
-  const isRecurring = tier.pricing.type === 'recurring';
-  const price = isRecurring
+  // Визначаємо ціну, роблячи пряму перевірку типу, щоб TypeScript це зрозумів
+  const price = tier.pricing.type === 'recurring'
     ? billing === 'monthly'
       ? tier.pricing.monthly
       : Math.round(tier.pricing.annual / 12)
     : tier.pricing.session;
-  const period = isRecurring ? '/mo' : '/session';
+
+    const period = tier.pricing.type === 'recurring' ? '/mo' : '/session';
 
   return (
     <div
@@ -54,7 +55,9 @@ export default function PricingCard({ tier, billing }: PricingCardProps) {
           {period}
         </span>
       </div>
-      {isRecurring && billing === 'annual' && (
+      
+      {/* Пряма перевірка типу тут вирішує помилку на 59-му рядку */}
+      {tier.pricing.type === 'recurring' && billing === 'annual' && (
         <p className="mt-1.5 font-mono text-[11px] text-brass">
           billed {fmt(tier.pricing.annual)} annually
         </p>
