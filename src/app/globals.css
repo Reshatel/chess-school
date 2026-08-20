@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Матеріали шахової дошки, а не "cream + accent" */
+  --color-board-ivory: #f6f3ea;
+  --color-board-ebony: #1c1b18;
+  --color-felt: #2f4739;
+  --color-brass: #a8823d;
+  --color-paper: #edeae0;
+  --color-walnut: #2b1d14;
+
+  /* Прокинуті з next/font у layout.tsx */
+  --font-display: var(--font-newsreader);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html {
+  scroll-behavior: smooth;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-board-ivory);
+  color: var(--color-board-ebony);
+    overflow-x: hidden;
+}
+
+@keyframes mate-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 130, 61, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 46px 14px rgba(168, 130, 61, 0);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
