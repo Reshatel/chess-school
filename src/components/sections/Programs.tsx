@@ -70,6 +70,7 @@ export default function Programs() {
 
   const [scrollActiveIndex, setScrollActiveIndex] = useState(-1);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const [mobileCardIndex, setMobileCardIndex] = useState(0);
 
   const activeIndex = hoverIndex ?? scrollActiveIndex;
 
@@ -209,6 +210,16 @@ export default function Programs() {
     }
   }, [activeIndex]);
 
+  const handleGridScroll = () => {
+    const container = gridRef.current;
+    if (!container) return;
+    const card = cardRefs.current[0];
+    if (!card) return;
+    const cardWidth = card.offsetWidth + 24; // 24 = gap-6
+    const idx = Math.round(container.scrollLeft / cardWidth);
+    setMobileCardIndex(Math.min(PROGRAM_LEVELS.length - 1, Math.max(0, idx)));
+  };
+
   const handlePanelMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     
@@ -226,30 +237,31 @@ export default function Programs() {
         <div
           ref={panelRef}
           onMouseMove={handlePanelMouseMove}
-          className="sticky top-0 flex h-dvh w-full flex-col justify-center overflow-hidden bg-board-ivory px-6 py-12 shadow-[-30px_0_80px_-30px_rgba(28,27,24,0.35)] md:px-12 lg:px-20 lg:py-20"
+          className="sticky top-0 flex h-dvh w-full flex-col justify-center bg-board-ivory px-4 py-8 shadow-[-30px_0_80px_-30px_rgba(28,27,24,0.35)] sm:px-6 sm:py-10 md:px-12 lg:overflow-hidden lg:px-20 lg:py-20"
         >
           <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }} />
 
           <span
             aria-hidden
-            className="pointer-events-none absolute -bottom-[10%] -right-[6%] select-none font-display text-[46vw] leading-none text-board-ebony/[0.035]"
+            className="pointer-events-none absolute bottom-[-8%] left-1/2 -translate-x-1/2 select-none font-display text-[72vw] leading-none text-board-ebony/[0.04] lg:left-auto lg:translate-x-0 lg:-bottom-[10%] lg:-right-[6%] lg:text-[46vw] lg:text-board-ebony/[0.035]"
           >
             ♛
           </span>
           <div ref={glowRef} aria-hidden className="pointer-events-none absolute inset-0 transition-opacity duration-500" />
 
           <div className="relative z-10">
-            <p className="mb-4 font-mono text-sm uppercase tracking-[0.25em] text-brass">
+            <p className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-brass md:mb-4 md:text-sm">
               Programs
             </p>
-            <h2 className="max-w-2xl font-display text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.15] text-board-ebony">
+            <h2 className="max-w-2xl font-display text-[clamp(1.5rem,4vw,3.25rem)] font-medium leading-[1.15] text-board-ebony">
               Every player starts as a pawn. Not everyone learns to see like a queen.
             </h2>
 
             {/* ОСЬ ГОЛОВНА ЗМІНА: Додано pt-10 pb-16 для простору по вертикалі та -mx-6 px-6 для скролу "від краю до краю" на мобільному */}
-            <div 
+            <div
               ref={gridRef}
-              className="relative flex w-full snap-x snap-mandatory flex-row gap-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden mt-8 pt-10 pb-16 -mx-6 px-6 md:-mx-12 md:px-12 lg:grid lg:grid-cols-4 lg:overflow-visible lg:mx-auto lg:mt-14 lg:max-w-7xl lg:px-0 lg:py-0 lg:[perspective:1200px]"
+              onScroll={handleGridScroll}
+              className="relative flex w-full snap-x snap-mandatory flex-row gap-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden mt-5 py-6 -mx-6 px-6 sm:-mx-8 sm:px-8 md:-mx-12 md:px-12 lg:grid lg:grid-cols-4 lg:overflow-visible lg:mx-auto lg:mt-14 lg:max-w-7xl lg:px-0 lg:py-0 lg:[perspective:1200px]"
             >
               {PROGRAM_LEVELS.map((level, i) => {
                 const isActive = i === activeIndex;
@@ -260,9 +272,9 @@ export default function Programs() {
                     key={level.id}
                     ref={(el) => { cardRefs.current[i] = el; }}
                     style={{ '--mouse-x': '-100%', '--mouse-y': '-100%' } as React.CSSProperties}
-                    className={`program-card group relative w-[85vw] shrink-0 snap-center sm:w-[350px] lg:w-auto overflow-hidden rounded-xl border p-8 transition-colors duration-700 [transform-style:preserve-3d] ${
+                    className={`program-card group relative w-[78vw] shrink-0 snap-center sm:w-[320px] lg:w-auto overflow-hidden rounded-xl border p-5 sm:p-6 lg:p-8 transition-colors duration-700 [transform-style:preserve-3d] ${
                       isActive
-                        ? 'z-10 border-brass/40 bg-felt shadow-[0_30px_60px_-20px_rgba(28,27,24,0.6)]'
+                        ? 'z-10 border-brass/40 bg-felt shadow-[0_6px_20px_-2px_rgba(28,27,24,0.35)] lg:shadow-[0_30px_60px_-20px_rgba(28,27,24,0.6)]'
                         : 'border-board-ebony/10 bg-paper shadow-sm'
                     }`}
                   >
@@ -285,7 +297,7 @@ export default function Programs() {
                       </span>
 
                       <div
-                        className={`mx-auto flex h-24 w-24 items-center justify-center rounded-full border transition-all duration-700 ${
+                        className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full border transition-all duration-700 sm:h-20 sm:w-20 lg:h-24 lg:w-24 ${
                           isActive
                             ? 'border-board-ivory/30 bg-board-ivory/5 shadow-[0_0_30px_rgba(246,243,234,0.1)]'
                             : 'border-brass/30 bg-board-ivory'
@@ -295,14 +307,14 @@ export default function Programs() {
                         <PieceIcon
                           type={level.piece}
                           fill={isActive ? '#f6f3ea' : 'var(--color-brass)'}
-                          className={`h-12 w-12 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          className={`h-8 w-8 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-10 sm:w-10 lg:h-12 lg:w-12 ${
                             isActive ? 'scale-110 drop-shadow-md' : ''
                           }`}
                         />
                       </div>
 
                       <h3
-                        className={`mt-6 text-center font-display text-2xl font-medium transition-colors duration-500 ${
+                        className={`mt-4 text-center font-display text-xl font-medium transition-colors duration-500 lg:mt-6 lg:text-2xl ${
                           isActive ? 'text-board-ivory' : 'text-board-ebony'
                         }`}
                       >
@@ -324,7 +336,7 @@ export default function Programs() {
                       </div>
 
                       <dl
-                        className={`mt-6 space-y-4 font-body text-sm transition-colors duration-500 ${
+                        className={`mt-4 space-y-3 font-body text-sm transition-colors duration-500 lg:mt-6 lg:space-y-4 ${
                           isActive ? 'text-board-ivory/80' : 'text-board-ebony/75'
                         }`}
                       >
@@ -350,6 +362,27 @@ export default function Programs() {
                   </div>
                 );
               })}
+            </div>
+
+            {/* Pagination dots — mobile only */}
+            <div className="mt-3 flex justify-center gap-2 lg:hidden">
+              {PROGRAM_LEVELS.map((level, i) => (
+                <button
+                  key={level.id}
+                  aria-label={`Go to ${level.title}`}
+                  onClick={() => {
+                    const container = gridRef.current;
+                    const card = cardRefs.current[i];
+                    if (!container || !card) return;
+                    const scrollLeft =
+                      card.offsetLeft - container.offsetWidth / 2 + card.offsetWidth / 2;
+                    container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+                  }}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === mobileCardIndex ? 'w-5 bg-brass' : 'w-1.5 bg-board-ebony/20'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>

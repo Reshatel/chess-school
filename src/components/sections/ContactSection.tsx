@@ -181,7 +181,7 @@ export default function ContactSection() {
     >
       <div
         ref={panelRef}
-        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-board-ebony py-24 sm:py-32 lg:py-40"
+        className="sticky top-0 flex h-screen w-full items-start overflow-y-auto overflow-x-hidden bg-board-ebony py-10 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:items-center sm:overflow-hidden sm:py-24 lg:py-40"
         style={{ willChange: 'transform' }}
       >
         {/* Film-grain texture — премium, static, cheap */}
@@ -211,17 +211,17 @@ export default function ContactSection() {
           ♞
         </span>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-12 lg:px-20">
-          <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-24">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12 lg:px-20">
+          <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-24">
             <div className="flex flex-col lg:col-span-5">
-              <div className="reveal-fade mb-8 flex items-center gap-4">
+              <div className="reveal-fade mb-4 flex items-center gap-4 sm:mb-8">
                 <span className="h-px w-8 bg-brass" />
                 <span className="font-mono text-xs uppercase tracking-[0.3em] text-brass">
                   The Endgame
                 </span>
               </div>
 
-              <h2 className="font-display text-6xl font-medium leading-[0.95] tracking-tight text-board-ivory sm:text-7xl lg:text-8xl">
+              <h2 className="font-display text-5xl font-medium leading-[0.95] tracking-tight text-board-ivory sm:text-6xl lg:text-8xl">
                 <div className="overflow-hidden pb-2">
                   <div className="reveal-line origin-bottom-left will-change-transform">Your</div>
                 </div>
@@ -232,12 +232,12 @@ export default function ContactSection() {
                 </div>
               </h2>
 
-              <p className="reveal-fade mt-8 max-w-md font-body text-lg leading-relaxed text-board-ivory/60 will-change-[opacity,transform]">
+              <p className="reveal-fade mt-4 max-w-md font-body text-base leading-relaxed text-board-ivory/60 will-change-[opacity,transform] sm:mt-8 sm:text-lg">
                 Tell us where your game stands and where you want it to go. We analyze every
                 inquiry and reply within a day with a precise plan.
               </p>
 
-              <div className="mt-16 flex flex-col gap-8 border-l border-board-ivory/10 pl-6">
+              <div className="mt-6 flex flex-col gap-4 border-l border-board-ivory/10 pl-4 sm:mt-16 sm:gap-8 sm:pl-6">
                 {CONTACT_LINKS.map((item, i) => (
                   <div
                     key={item.label}
@@ -260,7 +260,7 @@ export default function ContactSection() {
                 ))}
               </div>
 
-              <div className="mt-16 flex gap-8 border-t border-board-ivory/10 pt-8">
+              <div className="mt-6 flex gap-6 border-t border-board-ivory/10 pt-4 sm:mt-16 sm:gap-8 sm:pt-8">
                 {SOCIALS.map((s) => (
                   <MagneticLink
                     key={s.label}
@@ -275,8 +275,8 @@ export default function ContactSection() {
 
             <div className="lg:col-span-7">
               <div ref={formRef} className="relative mx-auto w-full max-w-2xl will-change-transform">
-                <div className="absolute -left-4 -top-4 h-8 w-8 border-l border-t border-brass/40" />
-                <div className="absolute -right-4 -bottom-4 h-8 w-8 border-b border-r border-brass/40" />
+                <div className="absolute -left-2 -top-2 h-6 w-6 border-l border-t border-brass/40 sm:-left-4 sm:-top-4 sm:h-8 sm:w-8" />
+                <div className="absolute -bottom-2 -right-2 h-6 w-6 border-b border-r border-brass/40 sm:-bottom-4 sm:-right-4 sm:h-8 sm:w-8" />
 
                 <ContactForm />
               </div>

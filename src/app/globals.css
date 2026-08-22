@@ -16,8 +16,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
-
+  /* scroll-behavior: smooth removed — conflicts with GSAP ScrollTrigger scrub
+     on mobile (causes timing drift). GSAP handles its own easing via scrub. */
 }
 
 body {

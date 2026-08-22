@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import PricingCard from '@/components/ui/PricingCard';
 import BillingClock from '@/components/ui/BillingClock';
@@ -87,8 +87,20 @@ export default function PricingSection() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const maskGroupRef = useRef<SVGGElement>(null);
   const hasRevealedRef = useRef(false);
+  const sliderRef = useRef<HTMLDivElement>(null);
 
   const [billing, setBilling] = useState<'monthly' | 'annual'>('monthly');
+
+  // На мобільному — скролимо слайдер до другої картки (Rapid, featured)
+  useEffect(() => {
+    const container = sliderRef.current;
+    if (!container || window.innerWidth >= 1024) return;
+    const cards = container.querySelectorAll('.pricing-card');
+    const target = cards[1] as HTMLElement | undefined;
+    if (!target) return;
+    container.scrollLeft =
+      target.offsetLeft - container.offsetWidth / 2 + target.offsetWidth / 2;
+  }, []);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -121,6 +133,18 @@ export default function PricingSection() {
               ease: 'power3.out',
             });
           }
+
+          // Зворотня анімація: картки зникають у зворотньому порядку
+          if (raw < 0.95 && hasRevealedRef.current) {
+            hasRevealedRef.current = false;
+            gsap.to('.pricing-card', {
+              opacity: 0,
+              y: 24,
+              duration: 0.5,
+              stagger: { each: 0.08, from: 'end' },
+              ease: 'power2.in',
+            });
+          }
         },
       });
     }, wrapperRef);
@@ -134,30 +158,30 @@ export default function PricingSection() {
         <div
           ref={panelRef}
           style={{ backgroundColor: 'var(--color-felt)' }}
-          className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden px-6 py-20 shadow-[0_0_120px_rgba(28,27,24,0.5)] md:px-12 lg:px-20"
+          className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden px-4 py-8 shadow-[0_0_120px_rgba(28,27,24,0.5)] sm:px-6 sm:py-12 md:px-12 lg:px-20 lg:py-20"
         >
           <div className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 font-mono text-sm uppercase tracking-[0.25em] text-brass">
+            <p className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-brass md:mb-4 md:text-sm">
               Membership
             </p>
-            <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.15] text-board-ivory">
+            <h2 className="font-display text-[clamp(1.4rem,4vw,3.25rem)] font-medium leading-[1.15] text-board-ivory">
               Pick your opening move.
             </h2>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-4 md:mt-10">
             <BillingClock billing={billing} onChange={setBilling} />
           </div>
 
-          <div className="mt-14 grid w-full max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div ref={sliderRef} className="-mx-4 mt-6 flex w-[calc(100%+2rem)] snap-x snap-mandatory gap-5 overflow-x-auto px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 md:mt-10 lg:mx-auto lg:mt-14 lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0">
             {TIERS.map((tier) => (
-              <div key={tier.id} className="pricing-card">
+              <div key={tier.id} className="pricing-card w-[78vw] shrink-0 snap-center sm:w-[320px] lg:w-auto">
                 <PricingCard tier={tier} billing={billing} />
               </div>
             ))}
           </div>
 
-          <p className="mt-10 max-w-md text-center font-mono text-[11px] uppercase tracking-[0.15em] text-board-ivory/40">
+          <p className="mt-4 max-w-md text-center font-mono text-[11px] uppercase tracking-[0.15em] text-board-ivory/40 md:mt-10">
             No contracts. Resign the plan anytime.
           </p>
 

@@ -19,6 +19,10 @@ if (typeof window !== 'undefined') {
     Draggable,
     CustomEase
   );
+
+  // Prevent ScrollTrigger from recalculating on every pixel of iOS URL-bar
+  // show/hide — without this, triggers fire at wrong positions on mobile.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 export { gsap, ScrollTrigger, SplitText, Flip, DrawSVGPlugin, MorphSVGPlugin, Draggable, CustomEase };

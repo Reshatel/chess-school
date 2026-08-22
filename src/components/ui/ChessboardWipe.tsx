@@ -56,10 +56,10 @@ export default function ChessboardWipe({ children }: ChessboardWipeProps) {
         <div className="absolute inset-0 z-0">{children}</div>
 
         <div
-          className="pointer-events-none absolute inset-0 z-10 grid"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10 grid -translate-x-1/2 -translate-y-1/2"
           style={{
-            gridTemplateColumns: `repeat(${COLS}, 1fr)`,
-            gridTemplateRows: `repeat(${ROWS}, 1fr)`,
+            gridTemplateColumns: `repeat(${COLS}, max(calc(100vw / ${COLS}), calc(100vh / ${ROWS})))`,
+            gridTemplateRows: `repeat(${ROWS}, max(calc(100vw / ${COLS}), calc(100vh / ${ROWS})))`,
             perspective: '1400px',
           }}
         >

@@ -116,7 +116,7 @@ export default function ChessPuzzle({
     Mate in {difficulty}
   </span>
 
-  <div ref={wrapRef} className="relative w-full max-w-[300px]">
+  <div ref={wrapRef} className="relative w-full max-w-[260px] sm:max-w-[300px]">
     <div
       className={`relative aspect-square overflow-hidden rounded-sm shadow-[0_20px_50px_-20px_rgba(28,27,24,0.5)] transition-shadow duration-500 ${
         status === 'solved' ? 'ring-2 ring-brass animate-[mate-flash_0.9s_ease-out]' : ''
@@ -174,10 +174,10 @@ export default function ChessPuzzle({
         </div>
       )}
 
-      <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-brass">
+      <p className="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-brass md:mt-6">
         Puzzle 0{id}
       </p>
-      <p className="mt-2 max-w-[260px] text-center font-body text-sm text-board-ebony/70">
+      <p className="mt-1 max-w-[260px] text-center font-body text-xs text-board-ebony/70 sm:text-sm md:mt-2">
         {status === 'thinking' ? 'Black replies…' : instruction}
       </p>
     </div>

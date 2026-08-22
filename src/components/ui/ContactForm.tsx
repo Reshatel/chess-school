@@ -166,9 +166,9 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative w-full rounded-2xl border border-board-ivory/10 bg-board-ebony/50 p-8 shadow-2xl backdrop-blur-xl sm:p-12"
+      className="relative w-full rounded-2xl border border-board-ivory/10 bg-board-ebony/50 p-5 shadow-2xl backdrop-blur-xl sm:p-8 lg:p-12"
     >
-      <div className="mb-10 flex items-center justify-between">
+      <div className="mb-6 flex items-center justify-between sm:mb-10">
         <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-board-ivory/40">
           Make Contact
         </span>
@@ -177,14 +177,14 @@ export default function ContactForm() {
         </span>
       </div>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-5 sm:gap-8">
         <label className="group relative block cursor-text">
           <input
             type="text"
             name="name"
             required
             placeholder=" "
-            className="peer w-full border-b border-board-ivory/20 bg-transparent pb-3 pt-6 font-display text-xl text-board-ivory outline-none transition-colors focus:border-brass"
+            className="peer w-full border-b border-board-ivory/20 bg-transparent pb-3 pt-6 font-display text-lg text-board-ivory outline-none sm:text-xl transition-colors focus:border-brass"
           />
           <span className="pointer-events-none absolute left-0 top-6 font-mono text-[11px] uppercase tracking-[0.2em] text-board-ivory/40 transition-all duration-300 peer-focus:-translate-y-6 peer-focus:text-[10px] peer-focus:text-brass peer-[:not(:placeholder-shown)]:-translate-y-6 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-board-ivory/60">
             01 — Name
@@ -197,7 +197,7 @@ export default function ContactForm() {
             name="email"
             required
             placeholder=" "
-            className="peer w-full border-b border-board-ivory/20 bg-transparent pb-3 pt-6 font-display text-xl text-board-ivory outline-none transition-colors focus:border-brass"
+            className="peer w-full border-b border-board-ivory/20 bg-transparent pb-3 pt-6 font-display text-lg text-board-ivory outline-none sm:text-xl transition-colors focus:border-brass"
           />
           <span className="pointer-events-none absolute left-0 top-6 font-mono text-[11px] uppercase tracking-[0.2em] text-board-ivory/40 transition-all duration-300 peer-focus:-translate-y-6 peer-focus:text-[10px] peer-focus:text-brass peer-[:not(:placeholder-shown)]:-translate-y-6 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-board-ivory/60">
             02 — Email
@@ -240,7 +240,7 @@ export default function ContactForm() {
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               onPointerLeave={handlePointerUp}
-              className="h-[220px] w-full cursor-crosshair touch-none"
+              className="h-[140px] w-full cursor-crosshair touch-none sm:h-[220px]"
             />
 
             {hasSignature && (
@@ -259,7 +259,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={!hasSignature}
-        className="group mt-12 flex w-full items-center justify-center gap-4 rounded-full bg-brass px-8 py-4 font-mono text-xs uppercase tracking-[0.2em] text-board-ebony transition-all hover:bg-board-ivory hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brass disabled:hover:shadow-none"
+        className="group mt-8 flex w-full items-center justify-center gap-4 rounded-full bg-brass px-8 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-board-ebony transition-all hover:bg-board-ivory hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brass disabled:hover:shadow-none sm:mt-12 sm:py-4"
       >
         <span>{hasSignature ? 'Initiate Game' : 'Sign to Submit'}</span>
         <span

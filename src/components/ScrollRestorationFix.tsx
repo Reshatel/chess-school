@@ -12,14 +12,16 @@ export default function ScrollRestorationFix() {
     // Скидаємо ДО того, як Lenis/ScrollTrigger встигнуть виміряти layout.
     window.scrollTo(0, 0);
 
-    // Даємо шрифтам/зображенням долетіти, тоді перераховуємо тригери —
-    // інакше позиції start/end у ScrollTrigger лишаться з невірною висотою.
-    const id = requestAnimationFrame(() => {
+    // Wait for fonts + images to settle before recalculating trigger positions.
+    // A single rAF is too early on mobile — use document.fonts.ready so
+    // layout heights are final when ScrollTrigger.refresh() runs.
+    let rafId: number;
+    document.fonts.ready.then(() => {
       window.scrollTo(0, 0);
-      ScrollTrigger.refresh();
+      rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
     });
 
-    return () => cancelAnimationFrame(id);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
   return null;

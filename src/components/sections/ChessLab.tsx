@@ -122,20 +122,20 @@ export default function ChessLab() {
         <div
           ref={panelRef}
           style={{ transformOrigin: '50% 50%' }}
-          className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-board-ivory px-6 py-20 shadow-[0_0_120px_rgba(28,27,24,0.4)] md:px-12 lg:px-20"
+          className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-board-ivory px-4 py-10 shadow-[0_0_120px_rgba(28,27,24,0.4)] sm:px-6 sm:py-14 md:px-12 lg:px-20 lg:py-20"
         >
           <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-4 font-mono text-sm uppercase tracking-[0.25em] text-brass">
+            <p className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-brass md:mb-4 md:text-sm">
               Chess Lab
             </p>
-            <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.15] text-board-ebony">
+            <h2 className="font-display text-[clamp(1.4rem,4vw,3.25rem)] font-medium leading-[1.15] text-board-ebony">
               Some positions have only one right answer. Find it.
             </h2>
           </div>
 
-          <div className="mx-auto mt-16 grid w-full max-w-6xl gap-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-4 mt-6 flex w-[calc(100%+2rem)] snap-x snap-mandatory gap-5 overflow-x-auto px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:w-[calc(100%+3rem)] sm:gap-6 sm:px-6 md:mt-10 lg:mx-auto lg:mt-16 lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-3 lg:gap-14 lg:overflow-visible lg:px-0">
             {PUZZLES.map((puzzle) => (
-              <div key={puzzle.id} className="puzzle-item">
+              <div key={puzzle.id} className="puzzle-item w-[72vw] shrink-0 snap-center sm:w-[300px] lg:w-auto">
                 <ChessPuzzle {...puzzle} onSolved={handlePuzzleSolved} />
               </div>
             ))}

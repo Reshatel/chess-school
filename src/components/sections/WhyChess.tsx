@@ -136,7 +136,7 @@ export default function WhyChess() {
   return (
     <section id="why-chess" ref={sectionRef} className="relative bg-walnut">
       <div ref={wrapperRef} className="relative h-[320vh]">
-        <div className="sticky top-0 flex h-screen items-center overflow-hidden px-6 md:px-12 lg:px-20">
+        <div className="sticky top-0 flex h-screen items-center overflow-hidden px-4 sm:px-6 md:px-12 lg:px-20">
           {/* лише легка віньєтка глибини — без текстури-шуму й без 3D fog */}
           <div
             className="pointer-events-none absolute inset-0"
@@ -146,13 +146,13 @@ export default function WhyChess() {
             }}
           />
 
-          <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative mx-auto grid w-full max-w-7xl items-center gap-4 md:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
-              <p className="mb-6 font-mono text-sm uppercase tracking-[0.25em] text-brass">
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-brass md:mb-6 md:text-sm">
                 Why Chess
               </p>
 
-              <div className="mb-10 flex gap-2">
+              <div className="mb-4 flex gap-2 md:mb-10">
                 {BENEFITS.map((b, i) => (
                   <span
                     key={b.id}
@@ -167,16 +167,16 @@ export default function WhyChess() {
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-board-ivory/40">
                   0{activeIndex + 1} / 0{BENEFITS.length}
                 </p>
-                <h3 className="mt-3 font-display text-4xl font-medium text-board-ivory md:text-5xl">
+                <h3 className="mt-2 font-display text-3xl font-medium text-board-ivory sm:text-4xl md:mt-3 md:text-5xl">
                   {active.label}
                 </h3>
-                <p className="mt-6 max-w-md font-body text-lg text-board-ivory/70">
+                <p className="mt-3 max-w-md font-body text-base text-board-ivory/70 md:mt-6 md:text-lg">
                   {active.text}
                 </p>
               </div>
             </div>
 
-            <div className="h-[65vh] w-full lg:h-[78vh]">
+            <div className="h-[42vh] w-full sm:h-[50vh] md:h-[60vh] lg:h-[78vh]">
               <WhyChessScene
                 pieceType={active.pieceType}
                 pose={pose}
